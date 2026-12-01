@@ -6,7 +6,7 @@ Code for the C / C++ concepts taught in college / learned by myself & **DSA assi
 
 _All the concepts listed below are implemented in **`C`**_;
 
-- [`CRUD Operations`](C/assignments/crud_linked_list.c)
+- [`CRUD Operations`](C/file_handling/crud_linked_list.c)
 - [`Queue (using Array)`](C/queue/array_queue.c)
 - [`Queue (using Linked List)`](C/queue/linked_list_queue.c)
 - [`Stack (using Array)`](C/stack/array_stack.c)
