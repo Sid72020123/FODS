@@ -61,7 +61,6 @@ int get_int_input(const char *prompt, int max_tries, int *result)
 }
 */
 
-
 int get_int_input(const char *prompt, int max_tries, int *result)
 {
     char input[100];
@@ -92,7 +91,6 @@ int get_int_input(const char *prompt, int max_tries, int *result)
     printf("\nMaximum tries exceeded! Please try again...\n");
     return 0; // FAILURE
 }
-
 
 // === Binary Tree Methods ===
 
