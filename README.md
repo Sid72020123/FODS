@@ -18,6 +18,9 @@ _All the concepts listed below are implemented in **`C`**_;
 - [`Graph Traversal (using Adjacency Matrix)`](C/graph/graph_array.c)
 - [`Graph Traversal (using Adjacency Lists)`](C/graph/graph_linked_list.c)
 - [`Hash Map`](C/hash_map/hash_map.c)
+- [`Heap`](C/heap/heap_array.c)
+- [`Searching Techniques (Linear + Binary)`](C/searching/searching.c) _with comparisons_
+- [`Sorting Algorithms (Bubble + Selection + Insertion + Merge + Quick)`](C/sorting_algorithms/sorting.c) _with comparisons_
 
 **Note: Use with caution, since these code implementations are for my personal academic learning and are were NOT intended for use in professional and production projects / applications.
 Since, many of the components still lack memory & error management, it is advised to review all the code properly before using a specific data structure for production.**
