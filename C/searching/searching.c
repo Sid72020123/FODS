@@ -8,6 +8,7 @@
 #define MAX_SIZE 50
 #define RANDOM_START 100
 #define RANDOM_END 999
+#define SEARCH_TIMING_ITERATIONS 100000
 
 int ARRAY[MAX_SIZE] = {0};
 int ARRAY_SIZE = 0;
@@ -47,7 +48,7 @@ int generate_random_number(int range_start, int range_end)
 }
 
 // Fill an array with n random numbers
-int fill_array(int *arr, int n)
+void fill_array(int *arr, int n)
 {
     for (int i = 0; i < n; i++)
     {
@@ -230,8 +231,25 @@ void searchElement(short int type)
         printf("\nLinear Search [value = %d]:", value);
 
         clock_t start = clock();
-        int index = linearSearch(ARRAY, ARRAY_SIZE, value);
+        if (start == (clock_t)-1)
+        {
+            printf("\nUnable to read CPU time.\n");
+            return;
+        }
+
+        volatile int search_key = value;
+        int index;
+        for (int i = 0; i < SEARCH_TIMING_ITERATIONS; i++)
+        {
+            index = linearSearch(ARRAY, ARRAY_SIZE, search_key);
+        }
+
         clock_t end = clock();
+        if (end == (clock_t)-1 || end < start)
+        {
+            printf("\nUnable to read CPU time.\n");
+            return;
+        }
 
         double seconds = (double)(end - start) / CLOCKS_PER_SEC;
         if (index < 0)
@@ -243,7 +261,7 @@ void searchElement(short int type)
             printf("\nValue found at array index: %d\n\n", index);
             print_array_elements(ARRAY, ARRAY_SIZE);
         }
-        printf("\n[CPU time: %.6f seconds]\n", seconds);
+        printf("\n[CPU time for %d searches: %.6f seconds]\n", SEARCH_TIMING_ITERATIONS, seconds);
     }
     else if (type == 1)
     {
@@ -259,8 +277,27 @@ void searchElement(short int type)
 
         quickSort(duplicate_array, 0, ARRAY_SIZE - 1);
         clock_t start = clock();
-        int index = binarySearch(duplicate_array, ARRAY_SIZE, value);
+        if (start == (clock_t)-1)
+        {
+            printf("\nUnable to read CPU time.\n");
+            free(duplicate_array);
+            return;
+        }
+
+        volatile int search_key = value;
+        int index;
+        for (int i = 0; i < SEARCH_TIMING_ITERATIONS; i++)
+        {
+            index = binarySearch(duplicate_array, ARRAY_SIZE, search_key);
+        }
+
         clock_t end = clock();
+        if (end == (clock_t)-1 || end < start)
+        {
+            printf("\nUnable to read CPU time.\n");
+            free(duplicate_array);
+            return;
+        }
 
         double seconds = (double)(end - start) / CLOCKS_PER_SEC;
         if (index < 0)
@@ -272,7 +309,7 @@ void searchElement(short int type)
             printf("\nValue found at array index: %d\n\n", index);
             print_array_elements(duplicate_array, ARRAY_SIZE);
         }
-        printf("\n[CPU time: %.6f seconds]\n", seconds);
+        printf("\n[CPU time for %d searches: %.6f seconds]\n", SEARCH_TIMING_ITERATIONS, seconds);
 
         free(duplicate_array);
     }
