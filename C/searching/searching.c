@@ -83,6 +83,42 @@ void print_array_elements(int *arr, int size)
     printf("\n");
 }
 
+// Sorting [Quick Sort is used here] (used by Binary Search)
+void swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int partition(int arr[], int low, int high)
+{
+    int pivot = arr[high];
+    int i = low - 1;
+
+    for (int j = low; j < high; j++)
+    {
+        if (arr[j] <= pivot)
+        {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+
+void quickSort(int arr[], int low, int high)
+{
+    if (low < high)
+    {
+        int p = partition(arr, low, high);
+        quickSort(arr, low, p - 1);
+        quickSort(arr, p + 1, high);
+    }
+}
+
 // === Searching Techniques ===
 
 // Linear Search
@@ -174,11 +210,79 @@ void deleteElement()
     }
 }
 
+void searchElement(short int type)
+{
+    if (ARRAY_SIZE == 0)
+    {
+        printf("\nArray is Empty!\n");
+        return;
+    }
+    printf("\n");
+    int value;
+    if (!get_int_input("Enter a value to search: ", 3, &value))
+    {
+        return;
+    }
+
+    if (type == 0)
+    {
+        // Linear Search
+        printf("\nLinear Search [value = %d]:", value);
+
+        clock_t start = clock();
+        int index = linearSearch(ARRAY, ARRAY_SIZE, value);
+        clock_t end = clock();
+
+        double seconds = (double)(end - start) / CLOCKS_PER_SEC;
+        if (index < 0)
+        {
+            printf("\n(Value not found in Array!)\n");
+        }
+        else
+        {
+            printf("\nValue found at array index: %d\n\n", index);
+            print_array_elements(ARRAY, ARRAY_SIZE);
+        }
+        printf("\n[CPU time: %.6f seconds]\n", seconds);
+    }
+    else if (type == 1)
+    {
+        // Binary Search
+        printf("\nBinary Search [value = %d]:", value);
+
+        int *duplicate_array = copy_array(ARRAY, ARRAY_SIZE);
+        if (duplicate_array == NULL)
+        {
+            printf("\nFailed to allocate enough memory to copy original array!\n");
+            return;
+        }
+
+        quickSort(duplicate_array, 0, ARRAY_SIZE - 1);
+        clock_t start = clock();
+        int index = binarySearch(duplicate_array, ARRAY_SIZE, value);
+        clock_t end = clock();
+
+        double seconds = (double)(end - start) / CLOCKS_PER_SEC;
+        if (index < 0)
+        {
+            printf("\n(Value not found in Array!)\n");
+        }
+        else
+        {
+            printf("\nValue found at array index: %d\n\n", index);
+            print_array_elements(duplicate_array, ARRAY_SIZE);
+        }
+        printf("\n[CPU time: %.6f seconds]\n", seconds);
+
+        free(duplicate_array);
+    }
+}
+
 int main(void)
 {
     srand((unsigned)time(NULL)); // seed the generator for random number generation
 
-    fill_array(ARRAY, 20); // fill the array with 20 random numbers initially
+    fill_array(ARRAY, 25); // fill the array with 25 random numbers initially
 
     int choice = 0;
     do
@@ -190,7 +294,7 @@ int main(void)
         printf("4. Linear Search\n");
         printf("5. Binary Search\n");
         printf("6. Compare Linear and Binary Search\n");
-        printf("7. Randomize Array Elements (size = 20)\n");
+        printf("7. Randomize Array Elements (size = 25)\n");
         printf("8. Exit\n");
 
         if (get_int_input("Enter your choice: ", 3, &choice))
@@ -208,12 +312,16 @@ int main(void)
                 deleteElement();
                 break;
             case 4:
+                searchElement(0);
                 break;
             case 5:
+                searchElement(1);
                 break;
             case 6:
                 break;
             case 7:
+                fill_array(ARRAY, 25);
+                printf("\nRandomized elements in array. [new size = %d]\n", ARRAY_SIZE);
                 break;
             case 8:
                 printf("\nExiting...\n");
