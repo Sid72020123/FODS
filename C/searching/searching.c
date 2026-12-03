@@ -120,6 +120,19 @@ void quickSort(int arr[], int low, int high)
     }
 }
 
+int count_digits(int n)
+{
+    int count = 0;
+
+    do
+    {
+        count++;
+        n /= 10;
+    } while (n != 0);
+
+    return count;
+}
+
 // === Searching Techniques ===
 
 // Linear Search
@@ -304,6 +317,15 @@ void searchElement(short int type)
         {
             printf("\nValue found at array index: %d\n\n", index);
             print_array_elements(duplicate_array, ARRAY_SIZE);
+            for (int i = 0; i < index; i++)
+            {
+                int digits_count = count_digits(duplicate_array[i]) + 3; // +3 for space & [, ]
+                for (int j = 0; j < digits_count; j++)
+                {
+                    printf(" ");
+                }
+            }
+            printf("^\n");
         }
         printf("\n[CPU time for %d searches: %.6f seconds]\n", SEARCH_TIMING_ITERATIONS, seconds);
 
