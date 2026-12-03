@@ -56,6 +56,33 @@ int fill_array(int *arr, int n)
     ARRAY_SIZE = n;
 }
 
+// Copy the elements of an array into new array
+int *copy_array(int *arr, int n)
+{
+    int *new_arr = (int *)malloc(sizeof(int) * n);
+
+    if (new_arr == NULL)
+    {
+        return NULL;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        new_arr[i] = arr[i];
+    }
+
+    return new_arr;
+}
+
+void print_array_elements(int *arr, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        printf("[%d] ", arr[i]);
+    }
+    printf("\n");
+}
+
 // === Searching Techniques ===
 
 // Linear Search
@@ -95,6 +122,58 @@ int binarySearch(int *arr, int n, int key)
     return -1;
 }
 
+// === CRUD Methods ===
+
+void addElement()
+{
+    if (ARRAY_SIZE >= MAX_SIZE)
+    {
+        printf("\nArray is Full [size = %d]\n", ARRAY_SIZE);
+        return;
+    }
+
+    int value;
+    printf("\n{Add new element [size of array = %d]}\n", ARRAY_SIZE);
+
+    if (!get_int_input("Enter a value: ", 3, &value))
+    {
+        return;
+    }
+
+    ARRAY[ARRAY_SIZE++] = value;
+
+    printf("\nAdded '%d' to array.\n", value);
+}
+
+void deleteElement()
+{
+    if (ARRAY_SIZE == 0)
+    {
+        printf("\nArray is Empty!\n");
+        return;
+    }
+
+    int value;
+    printf("\n{Delete an element [size of array = %d]}\n", ARRAY_SIZE);
+
+    if (!get_int_input("Enter a value to delete: ", 3, &value))
+    {
+        return;
+    }
+
+    int delete_index = linearSearch(ARRAY, ARRAY_SIZE, value);
+    if (delete_index < 0)
+    {
+        printf("\nValue '%d' not found in array.\n", value);
+    }
+    else
+    {
+        ARRAY[delete_index] = ARRAY[ARRAY_SIZE - 1];
+        ARRAY_SIZE--;
+        printf("\nDeleted '%d' from array.\n", value);
+    }
+}
+
 int main(void)
 {
     srand((unsigned)time(NULL)); // seed the generator for random number generation
@@ -106,34 +185,44 @@ int main(void)
     {
         printf("\n===== MENU [Searching] =====\n");
         printf("1. View Array\n");
-        printf("2. Linear Search\n");
-        printf("3. Binary Search\n");
-        printf("4. Compare Linear and Binary Search\n");
-        printf("5. Randomize Array Elements (size = 20)\n");
-        printf("6. Exit\n");
+        printf("2. Add Element\n");
+        printf("3. Delete Element\n");
+        printf("4. Linear Search\n");
+        printf("5. Binary Search\n");
+        printf("6. Compare Linear and Binary Search\n");
+        printf("7. Randomize Array Elements (size = 20)\n");
+        printf("8. Exit\n");
 
         if (get_int_input("Enter your choice: ", 3, &choice))
         {
             switch (choice)
             {
             case 1:
+                printf("\nArray [size = %d]:\n", ARRAY_SIZE);
+                print_array_elements(ARRAY, ARRAY_SIZE);
                 break;
             case 2:
+                addElement();
                 break;
             case 3:
+                deleteElement();
                 break;
             case 4:
                 break;
             case 5:
                 break;
             case 6:
+                break;
+            case 7:
+                break;
+            case 8:
                 printf("\nExiting...\n");
                 break;
             default:
                 printf("\nInvalid choice!\n");
             }
         }
-    } while (choice != 6);
+    } while (choice != 8);
 
     return 0;
 }
