@@ -159,6 +159,31 @@ int binarySearch(int *arr, int n, int key)
     return -1;
 }
 
+int measure_search(int (*search_function)(int *, int, int), int *arr, int n, int key, int *index, double *seconds)
+{
+    // this function was made using an AI agent, manually verified.
+    clock_t start = clock();
+    if (start == (clock_t)-1)
+    {
+        return 0;
+    }
+
+    volatile int search_key = key;
+    for (int i = 0; i < SEARCH_TIMING_ITERATIONS; i++)
+    {
+        *index = search_function(arr, n, search_key);
+    }
+
+    clock_t end = clock();
+    if (end == (clock_t)-1 || end < start)
+    {
+        return 0;
+    }
+
+    *seconds = (double)(end - start) / CLOCKS_PER_SEC;
+    return 1;
+}
+
 // === CRUD Methods ===
 
 void addElement()
@@ -230,28 +255,14 @@ void searchElement(short int type)
         // Linear Search
         printf("\nLinear Search [value = %d]:", value);
 
-        clock_t start = clock();
-        if (start == (clock_t)-1)
-        {
-            printf("\nUnable to read CPU time.\n");
-            return;
-        }
-
-        volatile int search_key = value;
         int index;
-        for (int i = 0; i < SEARCH_TIMING_ITERATIONS; i++)
-        {
-            index = linearSearch(ARRAY, ARRAY_SIZE, search_key);
-        }
-
-        clock_t end = clock();
-        if (end == (clock_t)-1 || end < start)
+        double seconds;
+        if (!measure_search(linearSearch, ARRAY, ARRAY_SIZE, value, &index, &seconds))
         {
             printf("\nUnable to read CPU time.\n");
             return;
         }
 
-        double seconds = (double)(end - start) / CLOCKS_PER_SEC;
         if (index < 0)
         {
             printf("\n(Value not found in Array!)\n");
@@ -276,30 +287,15 @@ void searchElement(short int type)
         }
 
         quickSort(duplicate_array, 0, ARRAY_SIZE - 1);
-        clock_t start = clock();
-        if (start == (clock_t)-1)
-        {
-            printf("\nUnable to read CPU time.\n");
-            free(duplicate_array);
-            return;
-        }
-
-        volatile int search_key = value;
         int index;
-        for (int i = 0; i < SEARCH_TIMING_ITERATIONS; i++)
-        {
-            index = binarySearch(duplicate_array, ARRAY_SIZE, search_key);
-        }
-
-        clock_t end = clock();
-        if (end == (clock_t)-1 || end < start)
+        double seconds;
+        if (!measure_search(binarySearch, duplicate_array, ARRAY_SIZE, value, &index, &seconds))
         {
             printf("\nUnable to read CPU time.\n");
             free(duplicate_array);
             return;
         }
 
-        double seconds = (double)(end - start) / CLOCKS_PER_SEC;
         if (index < 0)
         {
             printf("\n(Value not found in Array!)\n");
@@ -313,6 +309,63 @@ void searchElement(short int type)
 
         free(duplicate_array);
     }
+}
+
+void compareSearches(void)
+{
+    if (ARRAY_SIZE == 0)
+    {
+        printf("\nArray is Empty!\n");
+        return;
+    }
+
+    int value;
+    printf("\n");
+    if (!get_int_input("Enter a value to compare: ", 3, &value))
+    {
+        return;
+    }
+
+    int *duplicate_array = copy_array(ARRAY, ARRAY_SIZE);
+    if (duplicate_array == NULL)
+    {
+        printf("\nFailed to allocate enough memory to copy original array!\n");
+        return;
+    }
+    quickSort(duplicate_array, 0, ARRAY_SIZE - 1);
+
+    int linear_index;
+    int binary_index;
+    double linear_seconds;
+    double binary_seconds;
+    if (!measure_search(linearSearch, ARRAY, ARRAY_SIZE, value, &linear_index, &linear_seconds) ||
+        !measure_search(binarySearch, duplicate_array, ARRAY_SIZE, value, &binary_index, &binary_seconds))
+    {
+        printf("\nUnable to read CPU time.\n");
+        free(duplicate_array);
+        return;
+    }
+
+    printf("\nSearch comparison for value %d (%d searches each; sorting excluded):\n", value, SEARCH_TIMING_ITERATIONS);
+    printf("Linear Search: %s [CPU time: %.6f seconds]\n",
+           linear_index < 0 ? "not found" : "found", linear_seconds);
+    printf("Binary Search: %s [CPU time: %.6f seconds]\n",
+           binary_index < 0 ? "not found" : "found", binary_seconds);
+
+    if (linear_seconds < binary_seconds)
+    {
+        printf("Linear Search was faster in this run.\n");
+    }
+    else if (binary_seconds < linear_seconds)
+    {
+        printf("Binary Search was faster in this run.\n");
+    }
+    else
+    {
+        printf("Both searches took the same measured CPU time.\n");
+    }
+
+    free(duplicate_array);
 }
 
 int main(void)
@@ -355,6 +408,7 @@ int main(void)
                 searchElement(1);
                 break;
             case 6:
+                compareSearches();
                 break;
             case 7:
                 fill_array(ARRAY, 25);
