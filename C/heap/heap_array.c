@@ -3,7 +3,6 @@
 // Index 0 of the array is left empty (unused), so the heap lives in HEAP[1] ... HEAP[count]
 
 #include <stdio.h>
-#include <stdlib.h>
 
 // === Global Variables / Structures ===
 #define SIZE 15
