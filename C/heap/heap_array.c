@@ -120,9 +120,11 @@ void insert(int value)
     heapifyUp(count);
 }
 
-void removeAt(int index)
+int removeAt(int index)
 {
     // replace the value with the last value of the heap, then fix the heap
+    int return_value = HEAP[index];
+
     HEAP[index] = HEAP[count];
     count--;
 
@@ -131,6 +133,8 @@ void removeAt(int index)
         heapifyUp(index);
         heapifyDown(index);
     }
+
+    return return_value;
 }
 
 // === CRUD Methods ===
@@ -175,18 +179,18 @@ void deleteValue()
         return;
     }
 
-    printf("\n{ HEAP - DELETING Value [size of heap - %d] }\n", count);
+    // printf("\n{ HEAP - DELETING Value [size of heap - %d] }\n", count);
 
-    int value;
-    if (!get_int_input("Enter the value to delete: ", 5, &value))
-        return;
+    // int value;
+    // if (!get_int_input("Enter the value to delete: ", 5, &value))
+    // return;
 
-    int index = findValue(value);
+    // int index = findValue(value);
 
-    if (index == -1)
-        printf("\n[*] Couldn't delete value '%d' as it was not found!\n", value);
-    else
-        removeAt(index);
+    // if (index == -1)
+    // printf("\n[*] Couldn't delete value '%d' as it was not found!\n", value);
+    // else
+    printf("\nRemoved max element: %d\n", removeAt(1));
 }
 
 void updateValue()
@@ -234,7 +238,7 @@ int main()
         printf("\n===== MENU [Heap] =====\n");
         printf("1. Display Heap\n");
         printf("2. Add value\n");
-        printf("3. Delete Value\n");
+        printf("3. Delete Max Value\n");
         printf("4. Update Value\n");
         printf("5. Exit\n");
 
